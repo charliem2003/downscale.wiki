@@ -1,3 +1,21 @@
+Downscaling species occupancy
+================
+Charles J. Marsh
+2021-11-25
+
+-   [1 Introduction to downscaling](#introduction-to-downscaling)
+-   [2 Using the downscale package](#using-the-downscale-package)
+-   [3 Package tutorial](#package-tutorial)
+    -   [3.1 A quick example](#a-quick-example)
+    -   [3.2 Preparing atlas data for
+        downscaling](#preparing-atlas-data-for-downscaling)
+    -   [3.3 Downscaling the atlas data - more detailed
+        examples](#downscaling-the-atlas-data---more-detailed-examples)
+    -   [3.4 Ensemble modelling](#ensemble-modelling)
+    -   [3.5 Creating atlas data from point
+        records](#creating-atlas-data-from-point-records)
+-   [4 Bibliography](#bibliography)
+
 ``` r
 library(downscale)
 #> Loading required package: raster
@@ -52,18 +70,18 @@ occupancy at finer grain sizes.
 
 <img src="figures/Original_upgrain.png" alt="&quot;Upraining&quot; of atlas data at a 10km cell width to 20km, 40km and 80 km. As the grain size is increased occupancy also increases." width="100%" />
 <p class="caption">
-“Upraining” of atlas data at a 10km cell width to 20km, 40km and 80 km.
-As the grain size is increased occupancy also increases.
+Figure 1: “Upraining” of atlas data at a 10km cell width to 20km, 40km
+and 80 km. As the grain size is increased occupancy also increases.
 </p>
 
 </div>
 
 As well as the fitting, prediction and plotting of the downscaling
 models, the package also contains functions for preparing coarse-scale
-data (“upgraining”; fig. @ref(fig:OriginalUpgrain)). The tutorial
-vignette “Upgraining atlas data for downscaling” provides an overview of
-the different methods for achieving this using the `upgrain.threshold`
-function.
+data (“upgraining”; fig. <a href="#fig:OriginalUpgrain">1</a>). The
+tutorial vignette “Upgraining atlas data for downscaling” provides an
+overview of the different methods for achieving this using the
+`upgrain.threshold` function.
 
 ``` r
 vignette("Upgraining", package = "downscale")
@@ -71,22 +89,23 @@ vignette("Upgraining", package = "downscale")
 
 For downscaling it is important to check the data for the scale of
 saturation and endemism. The scale of saturation is the grain size where
-all cells are occupied (fig. @ref(fig:Saturation)a) i.e. the proportion
-of occupancy = 1. The scale of endemism is the grain size where all
-presences occur in a single cell (@ref(fig:Saturation)b). All data above
-these grain sizes should be discarded as they provide no further
-information for modelling the occupancy-area curve. The downscale
-functions will automatically set these occupancies to NA for modelling
-purposes, but this may lead to insufficient scales (less than three)
-remaining for modelling.
+all cells are occupied (fig. <a href="#fig:Saturation">2</a>a) i.e. the
+proportion of occupancy = 1. The scale of endemism is the grain size
+where all presences occur in a single cell
+(<a href="#fig:Saturation">2</a>b). All data above these grain sizes
+should be discarded as they provide no further information for modelling
+the occupancy-area curve. The downscale functions will automatically set
+these occupancies to NA for modelling purposes, but this may lead to
+insufficient scales (less than three) remaining for modelling.
 
 <div class="figure" style="text-align: left">
 
 <img src="figures/Saturation.png" alt="Occupancy-area relationships (OAR) for two species showing a) the scale of saturation (the grain size at which all cells are occupied) and b) the scale of endemism (the scale at which only one cell is occupied)." width="100%" />
 <p class="caption">
-Occupancy-area relationships (OAR) for two species showing a) the scale
-of saturation (the grain size at which all cells are occupied) and b)
-the scale of endemism (the scale at which only one cell is occupied).
+Figure 2: Occupancy-area relationships (OAR) for two species showing a)
+the scale of saturation (the grain size at which all cells are occupied)
+and b) the scale of endemism (the scale at which only one cell is
+occupied).
 </p>
 
 </div>
@@ -94,13 +113,14 @@ the scale of endemism (the scale at which only one cell is occupied).
 # 2 Using the downscale package
 
 The general flow of the `downscale` package is presented in
-fig. @ref(fig:Flow). The package is based around seven user functions:
-`upgrain.threshold`, `upgrain`, `downscale`, `predict`, `hui.downscale`,
-`plot` and `ensemble.downscale`. Ten downscaling models are available
-(Nachman, power law, logistic, poisson, negative binomial, generalised
-negative binomial, improved negative binomial, finite negative binomial,
-Thomas and Hui models). Details of all models can be found in the help
-files, and in the supplementary information of Barwell et al. 2014.
+fig. <a href="#fig:Flow">3</a>. The package is based around seven user
+functions: `upgrain.threshold`, `upgrain`, `downscale`, `predict`,
+`hui.downscale`, `plot` and `ensemble.downscale`. Ten downscaling models
+are available (Nachman, power law, logistic, poisson, negative binomial,
+generalised negative binomial, improved negative binomial, finite
+negative binomial, Thomas and Hui models). Details of all models can be
+found in the help files, and in the supplementary information of Barwell
+et al. 2014.
 
 The user may input three types of data:
 
@@ -116,11 +136,11 @@ The user may input three types of data:
 
 <img src="figures/Flow.png" alt="Structure of the `downscale` package showing the flow between the seven functions (yellow) and the three output object classes (orange). Black arrows represent the input of raw data of three types: a raster layer of presence-absence data, a data frame of cell coordinates and presence-absence for each cell, and a data frame of occupancies at coarse-grain sizes. Yellow arrows are where the output of one function may be used as the input for the next function." width="70%" />
 <p class="caption">
-Structure of the `downscale` package showing the flow between the seven
-functions (yellow) and the three output object classes (orange). Black
-arrows represent the input of raw data of three types: a raster layer of
-presence-absence data, a data frame of cell coordinates and
-presence-absence for each cell, and a data frame of occupancies at
+Figure 3: Structure of the `downscale` package showing the flow between
+the seven functions (yellow) and the three output object classes
+(orange). Black arrows represent the input of raw data of three types: a
+raster layer of presence-absence data, a data frame of cell coordinates
+and presence-absence for each cell, and a data frame of occupancies at
 coarse-grain sizes. Yellow arrows are where the output of one function
 may be used as the input for the next function.
 </p>
@@ -250,7 +270,7 @@ observed values, red points are the predicted values.
 plot(logisPred)
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-9-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
 
 ## 3.2 Preparing atlas data for downscaling
 
@@ -370,7 +390,7 @@ occupancy <- upgrain(atlas.data = atlasData,
                      plot       = TRUE)
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-15-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
 
 ## 3.3 Downscaling the atlas data - more detailed examples
 
@@ -448,7 +468,7 @@ inbPred <- predict(inb,
                    plot = TRUE)
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-18-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-18-1.png)<!-- -->
 
 ``` r
 inbPredNew <- predict(inbNew,
@@ -456,7 +476,7 @@ inbPredNew <- predict(inbNew,
                       plot = TRUE)
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-18-2.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-18-2.png)<!-- -->
 
 The Thomas model (Azaele et al. 2012) involves an integration process
 that can be time-consuming to run. For this reason the user may alter
@@ -480,7 +500,7 @@ thomas.pred <- predict(thomas,
                        tolerance = 1e-6)
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-19-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-19-1.png)<!-- -->
 
 When plotting the results we can also change the look of the graphics.
 For example:
@@ -492,7 +512,7 @@ plot(thomas.pred,
      lwd.obs  = 3)        # change line width of the observed data
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-20-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-20-1.png)<!-- -->
 
 The Hui model is slightly different from the other downscaling models in
 that it does not need occupancy from multiple scales (Hui et al. 2006,
@@ -523,7 +543,7 @@ hui <- hui.downscale(atlas.data = atlasData,
 plot(hui)
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-21-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-21-1.png)<!-- -->
 
 Or we can use the ‘upgrain’ object as input which will use the
 extent-standardised data.
@@ -535,7 +555,7 @@ huiStand <- hui.downscale(atlas.data = occupancy,
                           plot       = TRUE)
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-22-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-22-1.png)<!-- -->
 
 It is critical to note here that the proportion of occupancies are very
 different between the two plots (note the differences in y-axis values).
@@ -623,7 +643,7 @@ ensemble <- ensemble.downscale(occupancies = occupancy,
 #> INB model is running...  complete
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-26-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-26-1.png)<!-- -->
 
 To print the predicted proportion of occupancies for each model:
 
@@ -698,7 +718,7 @@ ensemble <- ensemble.downscale(occupancies = occupancy,
 #> Hui model is running...  complete
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-29-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-29-1.png)<!-- -->
 
 If we want to run all ten models we can specify `models = "all"`. Once
 again, we can set the tolerance values for the modelling
@@ -725,7 +745,7 @@ ensemble <- ensemble.downscale(occupancies   = occupancy,
 #> Hui model is running...  complete
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-30-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-30-1.png)<!-- -->
 
 We can also specify the starting parameters for specific models. For
 each model the starting parameters should be in the form of a list as
@@ -773,7 +793,7 @@ ensemble <- ensemble.downscale(occupancies     = occupancy,
 #> Hui model is running...  complete
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-31-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-31-1.png)<!-- -->
 
 ## 3.5 Creating atlas data from point records
 
@@ -878,7 +898,7 @@ We can have a quick look at the point records if we like.
 plot(recordsCoords, axes = T)
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-37-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-37-1.png)<!-- -->
 
 Now we have to convert these points in to a coarse-scale raster. The
 simplest method is to bound our raster by the limits of the location
@@ -916,7 +936,7 @@ gbif_raster[is.na(gbif_raster)] <- 0
 plot(gbif_raster, legend = FALSE)
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-38-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-38-1.png)<!-- -->
 
 As our area is rectangular we should not be too worried about setting
 our thresholds for upgraining, and so we can choose the `"All_Sampled"`
@@ -928,7 +948,7 @@ occupancy <- upgrain(atlas.data = gbif_raster,
                      method     = "All_Sampled")
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-39-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-39-1.png)<!-- -->
 
 We can see there has not been much increase in extent after upgraining:
 
@@ -974,7 +994,7 @@ ensemble <- ensemble.downscale(occupancies = occupancy,
 #> Hui model is running...  complete
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-41-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-41-1.png)<!-- -->
 
 The Thomas model hasn’t converged satisfactorily and thrown up a warning
 message, and so too has the INB model which has predicted a 0 at the
@@ -1006,7 +1026,7 @@ ensemble <- ensemble.downscale(occupancy,
 #> Hui model is running...  complete
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-42-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-42-1.png)<!-- -->
 
 And the predicted mean area of occupancies for each grain size:
 
@@ -1040,7 +1060,7 @@ plot(uk)
 plot(recordsCoords, add = TRUE, col = "red")
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-44-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-44-1.png)<!-- -->
 
 Now, we make our raster of presence-absence the same way as before,
 except this time we set the extent to be the same as that of the
@@ -1066,7 +1086,7 @@ plot(gbif_raster, legend = FALSE)
 plot(uk, add = TRUE)
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-45-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-45-1.png)<!-- -->
 
 Now, we just upgrain and downscale as before:
 
@@ -1076,7 +1096,7 @@ occupancy <- upgrain(gbif_raster,
                      method = "All_Sampled")
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-46-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-46-1.png)<!-- -->
 
 ``` r
 ensembleUK <- ensemble.downscale(occupancy,
@@ -1101,7 +1121,7 @@ ensembleUK <- ensemble.downscale(occupancy,
 #> Hui model is running...  complete
 ```
 
-![](/tmp/RtmpPum6vk/preview-b27017eee6c6.dir/Downscaling_files/figure-markdown_github/unnamed-chunk-47-1.png)
+![](Downscaling_files/figure-gfm/unnamed-chunk-47-1.png)<!-- -->
 
 And the predicted mean area of occupancies for each grain size
 
@@ -1128,7 +1148,7 @@ sea. This highlights the care that is needed in selecting the bounding
 extent, the method and number of scales to upgrain, and the grain size
 we wish to predict occupancy for.
 
-## 3.6 Bibliography
+# 4 Bibliography
 
 Azaele, S., S. J. Cornell, and W. E. Kunin (2012) Downscaling species
 occupancy from coarse spatial scales. *Ecological Applications* 22,
